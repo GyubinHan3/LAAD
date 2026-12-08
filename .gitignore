@@ -1,0 +1,89 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific
+.pixi/
+*.lock
+outputs/
+results/
+checkpoints/
+*.pt
+*.pth
+temp/
+tmp/
+wandb/
+
+# Data files (keep example images)
+*.png
+*.jpg
+*.jpeg
+*.json
+!examples/images/*
+!docs/images/*
+!vlmad/configs/*.yaml
+!vlmad/configs/*.json
+data/*
+*.pdf
+node_modules/*
+_archive/*
+_backup/*
+.cluade/*
+.pytest_cache/*
+.ruff_cache/*
+tests/*
+vlmad.egg-info/*
+
+# Logs
+*.log
+logs/
+
+AGENTS.md
+CLAUDE.md
+*.zip
+
+scripts/*
+~/.cache/*
+
+test_results/*

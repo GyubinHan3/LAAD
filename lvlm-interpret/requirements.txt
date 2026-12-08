@@ -1,0 +1,11 @@
+torch
+torchvision
+transformers==4.50.0
+gradio>=4.36.1
+spaces
+pillow
+accelerate
+matplotlib
+seaborn
+scipy
+bitsandbytes

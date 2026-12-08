@@ -1,0 +1,68 @@
+# Default configuration for VLMAD
+
+# Model settings
+model:
+  name: "Qwen/Qwen2.5-VL-7B-Instruct"  # Model name or path
+  type: "qwen"  # Model type: qwen, llava, internvl
+  device: "cuda"  # Device: cuda, cpu
+  dtype: "bfloat16"  # Data type: float32, float16, bfloat16
+  
+# Attention filtering settings
+attention:
+  sum_threshold: 0.1  # Minimum attention sum to keep a head
+  entropy_threshold: 3.0  # Maximum entropy for clustered attention
+  combination_method: "mean"  # How to combine attention heads: mean, max, sum
+  
+# Segmentation settings
+segmentation:
+  threshold_percentile: 90  # Percentile for binary thresholding
+  gaussian_sigma: 2.0  # Gaussian smoothing parameter
+  morphology_kernel_size: 5  # Kernel size for morphological operations
+  
+# Dataset settings
+dataset:
+  mvtec_root: "/datasets2/mvtec"  # Root directory of MVTec dataset
+  categories: null  # List of categories to process (null = all)
+  batch_size: 1  # Batch size for processing
+  num_workers: 4  # Number of data loading workers
+  
+# Prompts for anomaly detection
+prompts:
+  - "Describe any defects, anomalies, or unusual features in this image in detail."
+  - "Analyze this industrial product image. Report any quality issues, defects, or abnormalities you observe."
+  - "This is a quality control image. Identify and describe any manufacturing defects or irregularities."
+  
+# Evaluation settings
+evaluation:
+  metrics:
+    - "iou"
+    - "dice"
+    - "f1_score"
+    - "precision"
+    - "recall"
+    - "auroc"
+    - "auprc"
+    - "pixel_accuracy"
+  save_predictions: true  # Save predicted masks
+  save_attention_maps: true  # Save attention maps
+  
+# Output settings
+output:
+  base_dir: "./outputs"  # Base output directory
+  save_visualizations: true  # Save visualization plots
+  visualization_format: "png"  # Image format: png, jpg
+  dpi: 150  # DPI for saved figures
+  
+# Logging settings
+logging:
+  level: "INFO"  # Logging level: DEBUG, INFO, WARNING, ERROR
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  save_to_file: true  # Save logs to file
+  
+# Training settings (for future extensions)
+training:
+  learning_rate: 1e-4
+  num_epochs: 10
+  warmup_steps: 500
+  gradient_accumulation_steps: 1
+  mixed_precision: true
