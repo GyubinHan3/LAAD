@@ -143,4 +143,4 @@ This project is licensed under the MIT License.
 
 - Qwen2.5-VL model developers
 - MVTec dataset creators
-- Open-source community
+- Open-source community# LAAD
